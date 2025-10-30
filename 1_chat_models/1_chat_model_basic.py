@@ -13,8 +13,10 @@ load_dotenv()
 model = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite")
 
 # Invoke the model with a message
-result = model.invoke("What is 81 divided by 9?")
+result = model.invoke("Tell me all about Langchain")
 print("Full result:")
-print(result)
-print("Content only:")
-print(result.content)
+with open("langChainIntro.txt","w") as f:
+    f.write(str(result.content))
+# print(result)
+# print("Content only:")
+# print(result.content)
