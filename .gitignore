@@ -1,2 +1,13 @@
 .env
 db/
+.README.md
+# macOS system files
+.DS_Store
+**/.DS_Store
+
+# Python virtual environment
+.venv/
+venv/
+
+# Temporary or auto-generated files
+**/tempCodeRunnerFile.py

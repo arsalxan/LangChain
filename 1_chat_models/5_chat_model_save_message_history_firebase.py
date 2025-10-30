@@ -3,7 +3,8 @@
 from dotenv import load_dotenv
 from google.cloud import firestore
 from langchain_google_firestore import FirestoreChatMessageHistory
-from langchain_openai import ChatOpenAI
+# from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 """
 Steps to replicate this example:
@@ -42,7 +43,8 @@ print("Chat History Initialized.")
 print("Current Chat History:", chat_history.messages)
 
 # Initialize Chat Model
-model = ChatOpenAI()
+# model = ChatOpenAI()
+model = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite")
 
 print("Start chatting with the AI. Type 'exit' to quit.")
 

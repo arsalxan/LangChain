@@ -1,13 +1,15 @@
 from dotenv import load_dotenv
 from langchain.prompts import ChatPromptTemplate
 from langchain.schema.runnable import RunnableLambda, RunnableSequence
-from langchain_openai import ChatOpenAI
+# from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 # Load environment variables from .env
 load_dotenv()
 
 # Create a ChatOpenAI model
-model = ChatOpenAI(model="gpt-4")
+# model = ChatOpenAI(model="gpt-4")
+model = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite")
 
 # Define prompt templates
 prompt_template = ChatPromptTemplate.from_messages(
