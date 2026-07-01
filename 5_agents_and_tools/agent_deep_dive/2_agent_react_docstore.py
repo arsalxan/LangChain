@@ -11,7 +11,7 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.tools import Tool
 # from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
-
+from langchain_community.embeddings import HuggingFaceEmbeddings
 # Load environment variables from .env file
 load_dotenv()
 
@@ -32,7 +32,7 @@ else:
 
 # Define the embedding model
 # embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+embeddings=HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2")
 
 # Load the existing vector store with the embedding function
 db = Chroma(persist_directory=persistent_directory,

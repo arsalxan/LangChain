@@ -13,10 +13,10 @@ load_dotenv()
 model = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite")
 
 # Invoke the model with a message
-result = model.invoke("Tell me all about Langchain")
-print("Full result:")
-with open("langChainIntro.txt","w") as f:
-    f.write(str(result.content))
+result = model.invoke("Tell me all about Langchain and create bullet points notes")
+# print("Full result:")
+# with open("langChainIntro.txt","w") as f:
+#     f.write(str(result.content))
 # print(result)
 # print("Content only:")
-# print(result.content)
+print(result.content)
